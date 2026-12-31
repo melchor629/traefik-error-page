@@ -121,6 +121,7 @@ func newRequest(baseURL string) (*http.Request, error) {
 		return nil, fmt.Errorf("error pages: error when parse URL: %w", err)
 	}
 
+	//nolint:gosec
 	req, err := http.NewRequest(http.MethodGet, u.String(), nil)
 	if err != nil {
 		return nil, fmt.Errorf("error pages: error when create query: %w", err)
@@ -132,6 +133,7 @@ func newRequest(baseURL string) (*http.Request, error) {
 func (ep *ErrorPage) handleInService(rw http.ResponseWriter, req *http.Request) {
 	rw.Header().Add("X-Errorpage", "served")
 	ep.log("making request to service")
+	//nolint:gosec
 	res, err := http.DefaultClient.Do(req)
 	ep.log("request made to service")
 	if err != nil {

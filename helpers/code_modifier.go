@@ -26,6 +26,8 @@ func NewCodeModifier(rw http.ResponseWriter, code int) *CodeModifier {
 		headerMap:      make(http.Header),
 		code:           code,
 		responseWriter: rw,
+
+		headerSent: false,
 	}
 }
 

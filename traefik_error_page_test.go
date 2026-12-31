@@ -233,7 +233,7 @@ func TestErrorWithResponseButForceHandle(t *testing.T) {
 func assertHasServed(t *testing.T, recorder *httptest.ResponseRecorder, served bool) {
 	t.Helper()
 
-	value := recorder.Header().Get("X-ErrorPage")
+	value := recorder.Header().Get("X-Errorpage")
 	if served && value != "served" {
 		t.Errorf("the response has not been served from the error service: %s", value)
 	}

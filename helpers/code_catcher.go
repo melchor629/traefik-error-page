@@ -32,6 +32,10 @@ func NewCodeCatcher(rw http.ResponseWriter, httpCodeRanges HTTPCodeRanges, empty
 		httpCodeRanges: httpCodeRanges,
 		emptyOnly:      emptyOnly,
 		log:            log,
+
+		caughtFilteredCode: false,
+		caughtFilteredBody: false,
+		headersSent:        false,
 	}
 }
 
