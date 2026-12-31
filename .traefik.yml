@@ -1,5 +1,6 @@
 displayName: Error Pages
 type: middleware
+runtimeVersion: v2
 
 import: github.com/melchor629/traefik-error-page
 
